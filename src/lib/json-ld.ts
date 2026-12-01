@@ -101,7 +101,7 @@ export function buildAboutJsonLd() {
     name: "About Us | Vybein",
     url: `${origin}/about`,
     description:
-      "Say goodbye to loneliness in a new city. Vybein is a safe social platform that helps you find verified friends for offline activities.",
+      "Vybein is an Indian social platform that helps you find people nearby who share your vibe, plan everyday activities together, and meet safely without sharing your phone number.",
     isPartOf: { "@id": websiteId },
     about: { "@id": orgId },
   };

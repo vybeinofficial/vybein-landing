@@ -26,6 +26,9 @@ export default function Header() {
                     </Link>
 
                     <div className="hidden md:flex space-x-8 items-center">
+                        <Link href="/features" className="text-gray-900 hover:text-brand font-medium transition">
+                            Features
+                        </Link>
                         <Link href="/#solution" className="text-gray-900 hover:text-brand font-medium transition">
                             Your vibe
                         </Link>
@@ -76,6 +79,9 @@ export default function Header() {
                         className="md:hidden border-t border-gray-200/80 bg-white/95 backdrop-blur px-4 py-4 shadow-lg shadow-black/5"
                     >
                         <div className="flex flex-col gap-3">
+                            <Link href="/features" className="text-gray-900 hover:text-brand font-medium transition py-2" onClick={() => setMobileMenuOpen(false)}>
+                                Features
+                            </Link>
                             <Link href="/#solution" className="text-gray-900 hover:text-brand font-medium transition py-2" onClick={() => setMobileMenuOpen(false)}>
                                 Your vibe
                             </Link>

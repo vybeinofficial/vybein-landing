@@ -16,7 +16,7 @@ export default function BlogDownloadCta() {
             surface: "blog_detail",
           })
         }
-        className="group relative mx-auto flex w-full max-w-md items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#1f5c58] via-[#2a7b76] to-[#1a6d68] px-8 py-3.5 text-center text-[15px] font-bold tracking-wide text-white shadow-[0_10px_40px_rgba(42,123,118,0.45),0_0_0_1px_rgba(255,255,255,0.12)_inset] transition hover:shadow-[0_12px_44px_rgba(42,123,118,0.58)] active:scale-[0.99] sm:px-10 sm:text-base"
+        className="group relative mx-auto flex w-full max-w-md items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-brand-dark via-brand to-brand-dark px-8 py-3.5 text-center text-[15px] font-bold tracking-wide text-white shadow-[0_10px_40px_rgba(20,114,112,0.45),0_0_0_1px_rgba(255,255,255,0.12)_inset] transition hover:shadow-[0_12px_44px_rgba(20,114,112,0.58)] active:scale-[0.99] sm:px-10 sm:text-base"
       >
         <span
           className="absolute inset-0 bg-gradient-to-t from-black/10 to-white/10 opacity-0 transition group-hover:opacity-100"

@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
+/* Colours mirror the Flutter app (lib/res/colors/app_color.dart):
+   primary #147270, red #FC3F5B, verified blue #2F80ED, secondary text #80807F. */
 :root {
   --background: #ffffff;
   --foreground: #4b5563;
-  --brand: #2a7b76;
-  --brand-dark: #1f5c58;
+  --brand: #147270;
+  --brand-dark: #0d5150;
   --brand-light: #e6f2f1;
+  --accent: #fc3f5b;
+  --verified: #2f80ed;
 }
 
 @theme inline {
@@ -14,25 +18,139 @@
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-light: var(--brand-light);
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-outfit);
+  --color-accent: var(--accent);
+  --color-verified: var(--verified);
+  --font-sans: var(--font-roboto);
+  --font-heading: var(--font-roboto);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-roboto), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 .glass-nav {
-  background: rgb(255 255 255 / 90%);
-  backdrop-filter: blur(10px);
+  background: rgb(255 255 255 / 97%);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid rgb(0 0 0 / 5%);
 }
 
 .hero-gradient {
   background: linear-gradient(135deg, #f8fafc 0%, #e6f2f1 100%);
+}
+
+.hero-dark {
+  background:
+    radial-gradient(55% 55% at 88% 8%, rgb(20 114 112 / 0.6), transparent 70%),
+    radial-gradient(38% 42% at 6% 96%, rgb(252 63 91 / 0.2), transparent 70%),
+    linear-gradient(160deg, #0b3d3c 0%, #072827 55%, #041b1a 100%);
+}
+
+.text-gradient-vibe {
+  background: linear-gradient(92deg, #7ee3d6 0%, #b9f3ea 45%, #ff8a9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes vybein-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vybein-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fade-up {
+  animation: vybein-fade-up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-progress {
+  transform-origin: left;
+  animation: vybein-progress var(--progress-duration, 6s) linear forwards;
+}
+
+@keyframes vybein-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes vybein-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float {
+  animation: vybein-float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: vybein-float 8s ease-in-out 1.5s infinite;
+}
+
+.animate-marquee {
+  animation: vybein-marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-fade-up {
+    animation: none;
+  }
+
+  .animate-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .blog-content h1,

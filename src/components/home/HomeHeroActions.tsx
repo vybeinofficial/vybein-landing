@@ -5,8 +5,9 @@ import { GOOGLE_PLAY_URL } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import PlayStoreButton from "./PlayStoreButton";
 
-export default function HomeHeroActions() {
+export default function HomeHeroActions({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const dark = tone === "dark";
 
   return (
     <>
@@ -21,7 +22,11 @@ export default function HomeHeroActions() {
               surface: "home_hero",
             })
           }
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand px-8 py-4 text-center text-base font-bold text-white shadow-lg shadow-brand/35 ring-2 ring-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-xl"
+          className={`inline-flex items-center justify-center gap-2 rounded-2xl px-8 py-4 text-center text-base font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl ${
+            dark
+              ? "bg-accent shadow-accent/30 ring-2 ring-accent/25 hover:bg-[#e8344f]"
+              : "bg-brand shadow-brand/35 ring-2 ring-brand/20 hover:bg-brand-dark"
+          }`}
         >
           <svg className="h-5 w-5 shrink-0 opacity-95" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -31,7 +36,11 @@ export default function HomeHeroActions() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center justify-center rounded-2xl border border-gray-200/90 bg-white/90 px-6 py-3.5 text-sm font-semibold text-gray-800 shadow-sm backdrop-blur transition hover:border-brand/35 hover:text-brand-dark hover:shadow-md"
+          className={`inline-flex items-center justify-center rounded-2xl px-6 py-3.5 text-sm font-semibold backdrop-blur transition ${
+            dark
+              ? "border border-white/20 bg-white/[0.06] text-white hover:border-white/40 hover:bg-white/10"
+              : "border border-gray-200/90 bg-white/90 text-gray-800 shadow-sm hover:border-brand/35 hover:text-brand-dark hover:shadow-md"
+          }`}
           aria-label="App Store coming soon"
         >
           App Store — soon

@@ -22,6 +22,7 @@ const staticPaths: Array<{
   { path: "/disclaimer", changeFrequency: "yearly", priority: 0.3 },
   { path: "/download", changeFrequency: "monthly", priority: 0.9 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/features", changeFrequency: "monthly", priority: 0.85 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.5 },
   { path: "/refer", changeFrequency: "monthly", priority: 0.8 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.5 },
