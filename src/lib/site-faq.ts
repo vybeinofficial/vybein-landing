@@ -28,7 +28,7 @@ export const SITE_FAQ_ITEMS: FaqItem[] = [
   {
     question: "Is Vybein safe for meeting new people?",
     answer:
-      "Safety is a core product focus. Vybein is built around private-by-design behavior, meaningful profiles, and respectful interactions so users can connect with confidence before meeting in person.",
+      "Safety is a core product focus. Vybein is built around trusted-by-design behavior, meaningful profiles, and respectful interactions so users can connect with confidence before meeting in person.",
   },
   {
     question: "Is Vybein a dating app?",

@@ -8,8 +8,8 @@ import {
   ActivityCardMock,
   AppHomeScreen,
   ChatMock,
+  CreateEventMock,
   CreateMeetupMock,
-  EventCardMock,
   PhoneFrame,
   ProfileMock,
   SafetyShareMock,
@@ -249,27 +249,37 @@ export default function FeaturesPage() {
           </div>
         </section>
 
-        {/* 5. Organizers — dark band */}
-        <section id="organizers" className="relative scroll-mt-20 overflow-hidden bg-slate-950 py-12 text-white md:py-16">
-          <div className="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-accent/25 blur-3xl" aria-hidden />
-          <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-brand/40 blur-3xl" aria-hidden />
+        {/* 5. Organizers — keep 100%, 0% ticket commission */}
+        <section id="organizers" className="hero-dark relative scroll-mt-20 overflow-hidden py-12 text-white md:py-16">
+          <div className="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-brand/40 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-amber-400/15 blur-3xl" aria-hidden />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-              <Reveal className="mx-auto w-full max-w-sm -rotate-2">
-                <EventCardMock />
+            <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+              <Reveal className="relative mx-auto w-full max-w-[280px] -rotate-2">
+                <CreateEventMock step={3} />
+                <div className="absolute -right-4 bottom-14 z-20 rotate-3 rounded-2xl border-2 border-amber-300/80 bg-gradient-to-br from-brand-dark to-brand px-4 py-3.5 text-center shadow-2xl shadow-black/40">
+                  <p className="font-heading text-4xl font-bold leading-none text-amber-300">0%</p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/90">
+                    Ticket
+                    <br />
+                    commission
+                  </p>
+                </div>
               </Reveal>
               <Reveal delay={120}>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">For organizers</p>
-                <h2 className="mt-3 font-heading text-balance text-3xl font-bold leading-[1.1] tracking-[-0.02em] md:text-[2.75rem]">
-                  Host events and reach people nearby
+                <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-4 py-1.5 text-xs font-semibold tracking-wide text-brand-light ring-1 ring-brand-light/30">
+                  For cafes, gyms, communities &amp; more
+                </p>
+                <h2 className="mt-4 font-heading text-balance text-3xl font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.75rem]">
+                  Host events. Keep <span className="text-brand-light">100%</span> of your earnings.
                 </h2>
                 <p className="mt-4 max-w-xl text-base text-white/75 md:text-lg">
-                  Yoga clubs, cafes, trek groups and communities can run events on Vybein, manage bookings, and build a verified organizer profile.
+                  List your events on Vybein, manage bookings and get paid. We charge 0% commission on your ticket sales — in the same app users already use.
                 </p>
                 <div className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
                   {ORGANIZER_FEATURES.map((feature) => (
                     <div key={feature.title} className="flex gap-3.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light/15 text-brand-light">
                         <FeatureIconSvg icon={feature.icon} className="h-5 w-5" />
                       </span>
                       <div>

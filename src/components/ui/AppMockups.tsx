@@ -440,3 +440,239 @@ export function EventCardMock() {
     </div>
   );
 }
+
+/** Organizer home: verified brand, events, bookings, 0% commission. */
+export function OrganizerHomeMock({
+  className = "",
+  framed = true,
+}: {
+  className?: string;
+  framed?: boolean;
+}) {
+  const screen = (
+    <div className="relative h-full bg-slate-50">
+      <div className="bg-gradient-to-b from-brand to-brand-dark pb-5">
+        <StatusBar light />
+        <div className="flex items-center justify-between px-4 pt-3">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-lg" aria-hidden>
+              ☕
+            </span>
+            <div className="leading-tight">
+              <p className="flex items-center gap-1 text-[13px] font-bold text-white">
+                Cafe Bloom <VerifiedTick className="h-3.5 w-3.5" />
+              </p>
+              <p className="text-[10px] text-white/70">Organizer · Hazratganj</p>
+            </div>
+          </div>
+          <span className="rounded-full bg-amber-300/20 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-amber-200 ring-1 ring-amber-300/40">
+            0% fee
+          </span>
+        </div>
+        <div className="mx-4 mt-4 grid grid-cols-3 gap-2">
+          {[
+            { label: "Events", value: "4" },
+            { label: "Bookings", value: "86" },
+            { label: "Reviews", value: "4.8" },
+          ].map((stat) => (
+            <div key={stat.label} className="rounded-xl bg-white/10 px-2 py-2.5 text-center ring-1 ring-white/10">
+              <p className="text-[15px] font-bold text-white">{stat.value}</p>
+              <p className="text-[9px] font-medium text-white/65">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-3 px-4 pt-3.5">
+        <div className="flex items-center justify-between">
+          <p className="text-[12px] font-bold text-gray-900">Your events</p>
+          <p className="text-[10px] font-semibold text-brand">See all</p>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/[0.06]">
+          <div className="relative h-[72px]">
+            <Image
+              src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=70&w=480"
+              alt=""
+              fill
+              className="object-cover"
+              sizes="260px"
+            />
+            <span className="absolute left-2.5 top-2.5 rounded-full bg-accent px-2 py-0.5 text-[8px] font-bold uppercase tracking-wide text-white">
+              Live
+            </span>
+          </div>
+          <div className="p-3">
+            <p className="text-[12px] font-bold text-gray-900">Sunday Sunrise Yoga</p>
+            <p className="text-[10px] text-gray-500">Sun, 6:00 AM · 24 booked</p>
+            <div className="mt-2 flex items-center justify-between">
+              <span className="text-[10px] font-semibold text-brand">Manage attendees</span>
+              <span className="text-[12px] font-bold text-gray-900">₹299</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/[0.06]">
+          <p className="text-[12px] font-bold text-gray-900">Chai &amp; Networking Night</p>
+          <p className="text-[10px] text-gray-500">Fri, 7:00 PM · 12 booked</p>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
+            <div className="h-full w-2/3 rounded-full bg-brand" />
+          </div>
+          <p className="mt-1 text-[9px] text-gray-400">20 of 30 slots filled</p>
+        </div>
+
+        <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50 to-white px-3.5 py-3">
+          <p className="text-[11px] font-bold text-amber-900">Keep 100% of ticket earnings</p>
+          <p className="mt-0.5 text-[10px] leading-relaxed text-amber-800/80">
+            Vybein charges 0% commission on your ticket sales.
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-brand py-2.5 text-center text-[12px] font-semibold text-white">
+          + Create new event
+        </div>
+      </div>
+    </div>
+  );
+  if (!framed) return screen;
+  return <PhoneFrame className={className}>{screen}</PhoneFrame>;
+}
+
+/** In-app chooser: Personal vibe vs Business / organizer — same app, two paths. */
+export function AccountChoiceMock({
+  className = "",
+  framed = true,
+}: {
+  className?: string;
+  framed?: boolean;
+}) {
+  const screen = (
+    <div className="relative h-full bg-slate-50">
+      <div className="bg-gradient-to-b from-brand to-brand-dark pb-6">
+        <StatusBar light />
+        <div className="px-5 pt-5">
+          <p className="text-[17px] font-bold leading-snug text-white">
+            How will you use <span className="text-brand-light">Vybein</span>?
+          </p>
+          <p className="mt-1.5 text-[11px] leading-relaxed text-white/75">
+            Pick the one that fits you. Once you save, your choice stays.
+          </p>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-2.5 px-4 pt-4">
+        <div className="flex min-h-[200px] flex-col rounded-2xl border border-emerald-200/80 bg-gradient-to-b from-emerald-50 to-white p-3.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-base shadow-sm ring-1 ring-emerald-100" aria-hidden>
+            👤
+          </span>
+          <p className="mt-3 text-[12px] font-bold text-gray-900">For Personal Vibe</p>
+          <p className="mt-1.5 flex-1 text-[10px] leading-relaxed text-gray-500">
+            Find activity buddies near you, meet others, and book a slot at an event.
+          </p>
+          <p className="mt-3 text-right text-sm font-bold text-brand" aria-hidden>
+            →
+          </p>
+        </div>
+        <div className="flex min-h-[200px] flex-col rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50 to-white p-3.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-base shadow-sm ring-1 ring-amber-100" aria-hidden>
+            🏪
+          </span>
+          <p className="mt-3 text-[12px] font-bold text-gray-900">For Business</p>
+          <p className="mt-1.5 flex-1 text-[10px] leading-relaxed text-gray-500">
+            Create events for your cafe, shop, or community. We verify your brand before you host.
+          </p>
+          <p className="mt-3 text-right text-sm font-bold text-amber-700" aria-hidden>
+            →
+          </p>
+        </div>
+      </div>
+      <p className="absolute inset-x-0 bottom-8 px-6 text-center text-[10px] text-gray-400">
+        Same app · Same download · Two ways to use it
+      </p>
+    </div>
+  );
+  if (!framed) return screen;
+  return <PhoneFrame className={className}>{screen}</PhoneFrame>;
+}
+
+/** Organizer create-event flow, shown as a phone screen. */
+export function CreateEventMock({
+  className = "",
+  step = 3,
+  framed = true,
+}: {
+  className?: string;
+  step?: 1 | 3;
+  framed?: boolean;
+}) {
+  const progress = step === 1 ? 25 : 75;
+  const screen = (
+    <div className="relative h-full bg-white">
+      <StatusBar />
+      <div className="px-5 pt-4">
+        <p className="text-[15px] font-bold text-gray-900">Create your event</p>
+        <p className="text-[11px] text-gray-500">
+          {step === 1 ? "Let's set up your event!" : "Just a few more details…"}
+        </p>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-brand to-brand-dark"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+        <div className="mt-1.5 flex justify-between text-[10px] font-medium text-gray-400">
+          <span>Step {step} of 4</span>
+          <span>{progress}% complete</span>
+        </div>
+      </div>
+
+      {step === 1 ? (
+        <div className="space-y-3 px-5 pt-5">
+          <div>
+            <p className="text-[13px] font-bold text-gray-900">Event title</p>
+            <p className="text-[10px] text-gray-500">What are you hosting?</p>
+            <div className="mt-2 rounded-xl border border-gray-200 bg-slate-50 px-3.5 py-2.5 text-[12px] text-gray-400">
+              Event title
+            </div>
+          </div>
+          <div>
+            <p className="text-[12px] font-semibold text-gray-800">Event photos</p>
+            <div className="mt-2 flex h-28 items-center justify-center rounded-xl border border-dashed border-gray-300 bg-slate-50 px-4 text-center text-[10px] leading-relaxed text-gray-400">
+              Tap to upload
+              <br />
+              Up to 5 photos
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-3 px-5 pt-5">
+          <div>
+            <p className="text-[13px] font-bold text-gray-900">Who can join</p>
+            <p className="text-[10px] text-gray-500">Slots, age and ticket</p>
+          </div>
+          <div>
+            <p className="mb-1.5 text-[11px] font-semibold text-gray-700">Total slots</p>
+            <div className="rounded-xl border border-gray-200 bg-slate-50 px-3.5 py-2.5 text-[12px] text-gray-500">
+              40
+            </div>
+          </div>
+          <div>
+            <p className="mb-1.5 text-[11px] font-semibold text-gray-700">Age preference</p>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-xl border border-gray-200 bg-slate-50 px-3.5 py-2.5 text-[12px] text-gray-500">18</div>
+              <div className="rounded-xl border border-gray-200 bg-slate-50 px-3.5 py-2.5 text-[12px] text-gray-500">To</div>
+            </div>
+          </div>
+          <div>
+            <p className="mb-1.5 text-[11px] font-semibold text-gray-700">Ticket price</p>
+            <div className="rounded-xl border border-gray-200 bg-slate-50 px-3.5 py-2.5 text-[12px] font-semibold text-gray-900">
+              ₹ 99
+            </div>
+          </div>
+          <div className="rounded-xl bg-brand py-2.5 text-center text-sm font-semibold text-white">Continue</div>
+        </div>
+      )}
+    </div>
+  );
+  if (!framed) return screen;
+  return <PhoneFrame className={className}>{screen}</PhoneFrame>;
+}

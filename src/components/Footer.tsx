@@ -13,7 +13,7 @@ export default function Footer() {
                             <span className="font-heading font-bold text-2xl text-white tracking-tight">Vybein</span>
                         </div>
                         <p className="text-sm text-slate-400 mb-5 max-w-sm leading-relaxed">
-                            Find nearby activity partners for gym, tea, study, and everyday plans. Private in-app chat, free browsing, and safety tools designed with women first.
+                            Find nearby activity partners for gym, tea, study, and everyday plans. Trusted in-app chat, free browsing, and safety tools designed with women first.
                         </p>
                         <div className="flex items-center gap-3">
                             {[

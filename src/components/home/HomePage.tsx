@@ -13,8 +13,7 @@ import FeatureShowcase from "@/components/home/FeatureShowcase";
 import Reveal from "@/components/ui/Reveal";
 import {
   AvatarStack,
-  EventCardMock,
-  FloatingToast,
+  CreateEventMock,
   ProfileMock,
   SafetyShareMock,
   VerifiedTick,
@@ -102,70 +101,73 @@ export default function HomePage() {
       <Header />
 
       <main className="overflow-x-hidden">
-        {/* 1. Hero — immersive dark teal */}
-        <section className="hero-dark relative overflow-hidden pt-28 pb-14 text-white md:pt-36 md:pb-20" id="top">
+        {/* 1. Hero — One app, two worlds (personal + organizer, same download) */}
+        <section className="hero-dark relative overflow-hidden pt-28 pb-16 text-white md:pt-36 md:pb-24" id="top">
+          <div className="pointer-events-none absolute -left-32 top-20 h-[28rem] w-[28rem] rounded-full bg-brand/45 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -right-24 bottom-0 h-[32rem] w-[32rem] rounded-full bg-amber-400/10 blur-3xl" aria-hidden />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+            <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
               <div>
-                <p className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.07] px-4 py-2 text-xs font-semibold tracking-wide text-white/90 ring-1 ring-white/15 backdrop-blur">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                  </span>
-                  Built for women first · Safe, private, free to browse
-                </p>
-                <h1 className="mt-7 font-heading text-balance text-[2.8rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.6rem]">
-                  Find people with{" "}
-                  <span className="relative inline-block whitespace-nowrap">
-                    <span className="text-gradient-vibe">your vibe</span>
-                    <svg className="absolute -bottom-2 left-0 h-3 w-full text-accent" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden>
+                <div className="flex items-center gap-3">
+                  <Image
+                    src="/logo.png"
+                    alt=""
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 rounded-xl shadow-lg shadow-black/25 ring-1 ring-white/20"
+                    priority
+                  />
+                  <p className="font-heading text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">Vybein</p>
+                </div>
+                <h1 className="mt-7 font-heading text-balance text-[2.8rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[4.4rem]">
+                  One app.
+                  <br />
+                  <span className="relative inline-block">
+                    <span className="text-gradient-vibe">Two worlds.</span>
+                    <svg
+                      className="absolute -bottom-2 left-0 h-3 w-full text-accent"
+                      viewBox="0 0 200 12"
+                      preserveAspectRatio="none"
+                      aria-hidden
+                    >
                       <path d="M2 9c40-6 110-8 196-3" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
                     </svg>
-                  </span>{" "}
-                  for real life
+                  </span>
                 </h1>
-                <p className="mt-7 max-w-xl text-pretty text-lg leading-relaxed text-white/75 sm:text-xl">
-                  Meet genuine activity partners nearby for gym, chai, study, travel and everyday plans — no fake profiles, no digital drama.
+                <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/75 sm:text-xl">
+                  Meet people nearby for gym, chai and everyday plans — or host verified events for your cafe, shop or community.
                 </p>
-                <HomeHeroActions tone="dark" />
-                <div className="mt-9 flex items-center gap-4">
-                  <AvatarStack names={["Aisha K", "Rohan M", "Neha S", "Vikram P"]} size="h-9 w-9 text-[11px]" />
-                  <p className="text-sm leading-snug text-white/70">
-                    <span className="font-semibold text-white">Android is live today.</span>
-                    <br className="sm:hidden" /> iOS version is coming soon.
-                  </p>
+                <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white/85">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="text-brand-light" aria-hidden>✦</span>
+                    Personal vibe
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="text-amber-300" aria-hidden>✦</span>
+                    Business / organizer
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-white/55">
+                    Same download
+                  </span>
                 </div>
-                <ul className="mt-9 flex max-w-xl flex-wrap gap-2.5">
-                  {["100% free browsing", "Private in-app chat", "ID verified profiles", "No phone or email exposed"].map((item) => (
-                    <li
-                      key={item}
-                      className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-1.5 text-sm font-medium text-white/85 ring-1 ring-white/10"
-                    >
-                      <span className="font-bold text-[#7ee3d6]">✓</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <HomeHeroActions tone="dark" />
+                <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <div className="flex items-center gap-3">
+                    <AvatarStack names={["Aisha K", "Rohan M", "Neha S", "Vikram P"]} size="h-9 w-9 text-[11px]" />
+                    <p className="text-sm leading-snug text-white/70">
+                      <span className="font-semibold text-white">Android is live.</span> iOS coming soon.
+                    </p>
+                  </div>
+                  <Link href="#organizers" className="text-sm font-semibold text-brand-light transition hover:text-white">
+                    Hosting on Vybein →
+                  </Link>
+                </div>
               </div>
 
-              <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-                <div className="absolute inset-x-6 top-10 bottom-24 rounded-full bg-brand/50 blur-3xl" aria-hidden />
+              <div className="relative mx-auto w-full max-w-md lg:max-w-none lg:justify-self-end">
+                <div className="absolute inset-x-6 top-10 bottom-28 rounded-full bg-brand/55 blur-3xl" aria-hidden />
                 <div className="relative">
                   <HeroAppTabs />
-                  <div className="hidden sm:block">
-                    <FloatingToast
-                      className="animate-float-slow absolute -right-10 top-[30%]"
-                      icon={<VerifiedTick className="h-5 w-5" />}
-                      title="Verified profile"
-                      subtitle="ID checked"
-                    />
-                    <FloatingToast
-                      className="animate-float absolute -left-12 bottom-24"
-                      icon="🛡️"
-                      title="Shared with family"
-                      subtitle="Safety link sent"
-                    />
-                  </div>
                 </div>
               </div>
             </div>
@@ -334,7 +336,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. Trust & safety — white with layered mockups */}
+        {/* 8. Trust & safety — white with layered mockups */}
         <section className="bg-white py-12 md:py-16" id="trust">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
@@ -378,61 +380,70 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 8. Organizers — dark band */}
-        <section className="relative overflow-hidden bg-slate-950 py-12 text-white md:py-16" id="organizers">
-          <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-accent/25 blur-3xl" aria-hidden />
-          <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-brand/40 blur-3xl" aria-hidden />
+        {/* 9. Organizers — keep 100%, 0% ticket commission */}
+        <section className="hero-dark relative overflow-hidden py-12 text-white md:py-16" id="organizers">
+          <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-brand/50 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-amber-400/15 blur-3xl" aria-hidden />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
               <Reveal>
-                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">
-                  <span className="h-px w-6 bg-accent/60" aria-hidden />
-                  For organizers
+                <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-4 py-1.5 text-xs font-semibold tracking-wide text-brand-light ring-1 ring-brand-light/30">
+                  For cafes, gyms, communities &amp; more
                 </p>
-                <h2 className="mt-3 font-heading text-balance text-3xl font-bold leading-[1.1] tracking-[-0.02em] md:text-[2.85rem]">
-                  Host events and reach people nearby
+                <h2 className="mt-5 font-heading text-balance text-3xl font-bold leading-[1.08] tracking-[-0.03em] md:text-[2.85rem]">
+                  Host events.
+                  <br />
+                  Keep <span className="text-brand-light">100%</span> of your earnings.
                 </h2>
-                <p className="mt-4 max-w-lg text-base leading-relaxed text-white/70 md:text-lg">
-                  Yoga clubs, cafes, trek groups and communities can list events on Vybein, manage bookings, and build a verified organizer profile.
+                <p className="mt-4 max-w-lg text-base leading-relaxed text-white/75 md:text-lg">
+                  List your events on Vybein, manage bookings and get paid. We charge 0% commission on your ticket sales.
                 </p>
-                <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-8 space-y-3">
                   {[
                     "Create events with photos & policies",
                     "Get a verified organizer badge",
                     "Manage attendees & payments",
-                    "Collect reviews from attendees",
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm font-medium text-white/85">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white">✓</span>
+                    <li key={item} className="flex items-start gap-3 text-sm font-medium text-white/90">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-light text-[10px] font-bold text-brand-dark">
+                        ✓
+                      </span>
                       {item}
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href="/features#organizers"
-                  className="mt-9 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-brand-light"
-                >
-                  Explore organizer tools →
-                </Link>
-              </Reveal>
-              <Reveal delay={120} className="relative mx-auto w-full max-w-sm">
-                <div className="rotate-2">
-                  <EventCardMock />
+                <div className="mt-9 flex flex-wrap items-center gap-4">
+                  <TrackedDownloadLink
+                    ctaName="organizer_start_hosting"
+                    surface="home_organizers"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-b from-amber-200 to-amber-400 px-6 py-3.5 text-sm font-bold text-amber-950 shadow-lg shadow-amber-900/25 transition hover:-translate-y-0.5 hover:brightness-105"
+                  >
+                    Start hosting on Google Play
+                  </TrackedDownloadLink>
+                  <Link href="/features#organizers" className="text-sm font-semibold text-white/75 transition hover:text-white">
+                    Explore organizer tools →
+                  </Link>
                 </div>
-                <div className="hidden sm:block">
-                  <FloatingToast
-                    className="animate-float absolute -left-16 top-10"
-                    icon="🎟️"
-                    title="New booking"
-                    subtitle="Sunday Sunrise Yoga"
-                  />
+                <p className="mt-3 text-sm text-white/55">iOS coming soon</p>
+              </Reveal>
+              <Reveal delay={120} className="relative mx-auto w-full max-w-[300px]">
+                <div className="relative rotate-2">
+                  <CreateEventMock step={3} />
+                  <div className="absolute -right-3 bottom-16 z-20 rotate-3 rounded-2xl border-2 border-amber-300/80 bg-gradient-to-br from-brand-dark to-brand px-5 py-4 text-center shadow-2xl shadow-black/40 sm:-right-6">
+                    <p className="font-heading text-4xl font-bold leading-none text-amber-300 sm:text-5xl">0%</p>
+                    <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white/90">
+                      Ticket
+                      <br />
+                      commission
+                    </p>
+                  </div>
                 </div>
               </Reveal>
             </div>
           </div>
         </section>
 
-        {/* 9. Differentiation */}
+        {/* 10. Differentiation */}
         <section className="bg-brand-light/50 py-12 md:py-16" id="difference">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <Reveal>

@@ -37,7 +37,7 @@ const VALUES = [
   {
     icon: "🔒",
     tint: "bg-blue-50",
-    title: "Private by default",
+    title: "Trusted by default",
     body: "Your mobile number and email are never shown on your public profile. Conversations stay inside the app.",
   },
   {
@@ -50,7 +50,7 @@ const VALUES = [
 
 const IS = [
   "A place to discover meetups near you and create your own",
-  "Private one-on-one and group chat for every meetup",
+  "Trusted one-on-one and group chat for every meetup",
   "Profiles with interests, photos and ID verification",
   "Events from verified organizers like clubs, cafes and trek groups",
   "A wallet for small join fees, with automatic refunds",

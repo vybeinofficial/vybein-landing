@@ -22,7 +22,7 @@ const ITEMS = [
   },
   {
     eyebrow: "Chat & verify",
-    title: "Private chat & verified profiles",
+    title: "Trusted chat & verified profiles",
     body: "Plan everything in one-on-one or group chats with voice messages. ID-verified members carry a blue tick, and your mobile number stays hidden.",
     bullets: ["No phone number or email on public profiles", "Voice notes and group chat for every meetup", "Blue verified tick after ID check"],
   },

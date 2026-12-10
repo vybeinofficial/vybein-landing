@@ -15,7 +15,7 @@ export type AppFeature = {
 export const ORGANIZER_FEATURES: AppFeature[] = [
   {
     title: "Organizer account",
-    body: "Switch to an organizer account and apply with your business details.",
+    body: "In the same app, switch to an organizer account and apply with your business details.",
     icon: "users",
   },
   {
@@ -29,6 +29,11 @@ export const ORGANIZER_FEATURES: AppFeature[] = [
     icon: "calendar",
   },
   {
+    title: "0% ticket commission",
+    body: "Keep 100% of your ticket earnings. Vybein charges 0% commission on ticket sales.",
+    icon: "wallet",
+  },
+  {
     title: "Manage attendees",
     body: "See who has booked, check payment status, and manage your attendee list from one place.",
     icon: "check",
@@ -37,11 +42,6 @@ export const ORGANIZER_FEATURES: AppFeature[] = [
     title: "Organizer profile and reviews",
     body: "Your organizer profile shows your story, address, and reviews from attendees.",
     icon: "star",
-  },
-  {
-    title: "Events near you",
-    body: "Attendees discover your events in the Events section, filtered by location.",
-    icon: "pin",
   },
 ];
 
@@ -72,7 +72,7 @@ export const FEATURE_SPOTLIGHTS: FeatureSpotlight[] = [
   },
   {
     eyebrow: "Talk",
-    title: "Chat privately before you meet",
+    title: "Trusted chat before you meet",
     body: "Plan everything inside the app. You never need to share your phone number.",
     bullets: ["One-on-one and group chats", "Voice messages and typing indicator", "Your number stays hidden"],
     mock: "chat",
@@ -127,9 +127,9 @@ export const MORE_FEATURES: AppFeature[] = [
 ];
 
 export const ORGANIZER_STEPS = [
-  { title: "Choose an organizer account", body: "Select the organizer account type in the app and start your application." },
+  { title: "Choose an organizer account", body: "In the same Vybein app, select For Business and start your organizer application." },
   { title: "Submit details and get verified", body: "Add your business details and verification documents." },
-  { title: "Publish your first event", body: "Add photos, timing, price and policies, then manage bookings." },
+  { title: "Publish your first event", body: "Add photos, timing, price and policies — keep 100% of ticket earnings." },
 ];
 
 export const HOW_IT_WORKS_STEPS = [
